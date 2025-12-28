@@ -1,0 +1,21 @@
+QT += core gui widgets
+CONFIG += c++17
+TARGET = FaceRecognitionGUI
+TEMPLATE = app
+
+QMAKE_CXXFLAGS += /Zc:__cplusplus
+
+SOURCES += main.cpp mainwindow.cpp FaceRecognitionSystem.cpp
+HEADERS += mainwindow.h FaceRecognitionSystem.h
+FORMS =
+
+win32 {
+   INCLUDEPATH += "C:/opencv_build/install/include"
+   INCLUDEPATH += "C:/vcpkg-master/installed/x64-windows/include"
+
+   LIBS += -L"C:/opencv_build/install/x64/vc17/lib"
+   LIBS += -lopencv_world4130
+   LIBS += -L"C:/vcpkg-master/installed/x64-windows/lib"
+}
+
+DESTDIR = bin
